@@ -10,14 +10,14 @@ permissions:
 
 jobs:
   build:
-    runs-on: adp-runner-extralarge
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: echo "Building..."
 
   approval-1:
     needs: build
-    runs-on: adp-runner-extralarge
+    runs-on: ubuntu-latest
     steps:
       - uses: trstringer/manual-approval@v1  # pin to a commit SHA
         with:
@@ -31,7 +31,7 @@ jobs:
 
   approval-2:
     needs: approval-1
-    runs-on: adp-runner-extralarge
+    runs-on: ubuntu-latest
     steps:
       - uses: trstringer/manual-approval@v1  # pin to a commit SHA
         with:
@@ -45,7 +45,7 @@ jobs:
 
   deploy-prod:
     needs: approval-2
-    runs-on: adp-runner-extralarge
+    runs-on: ubuntu-latest
     environment: PROD  # single environment, no reviewers
     steps:
       - run: echo "Deploying to PROD..."
